@@ -6,7 +6,7 @@
 
 ## What it is
 
-REST API for **vehicle fleet management**: vehicle registration, maintenance (open, close, cancel), cost tracking, and a consolidated cost report per vehicle — built on **Java 21 + Spring Boot 3.3.5** with PostgreSQL.
+REST API for **vehicle fleet management**: vehicle registration, maintenance (open, close, cancel), cost tracking, and a consolidated cost report per vehicle, built on **Java 21 + Spring Boot 3.3.5** with PostgreSQL.
 
 ## Status
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 api-gestao-frota-veiculos/
 ├── pom.xml · BRIEF.md · LICENSE
 ├── src/main/java/com/kelvinoliveira/gestaofrota/
@@ -75,10 +75,10 @@ java -jar target/api-gestao-frota-veiculos-1.0.0.jar
 
 The API runs on port `8080`. Endpoint examples:
 
-- `POST /veiculos` — registers a vehicle (duplicate plate → 409)
-- `POST /manutencoes` — opens a maintenance job
-- `PATCH /manutencoes/{id}/concluir` — closes a maintenance job
-- `GET /relatorios/custos?veiculoId={id}` — cost report for a vehicle
+- `POST /veiculos`, registers a vehicle (duplicate plate → 409)
+- `POST /manutencoes`, opens a maintenance job
+- `PATCH /manutencoes/{id}/concluir`, closes a maintenance job
+- `GET /relatorios/custos?veiculoId={id}`, cost report for a vehicle
 
 ## Tests and quality
 
@@ -91,10 +91,10 @@ mvn test
 
 ## Technical decisions and trade-offs
 
-- **PostgreSQL at runtime, H2 in tests**: fast tests with no server; in exchange, the PostgreSQL driver only matters when the app starts.
-- **DTOs as records**: simple, immutable contracts; in exchange, more classes per domain.
-- **Status enums**: enforce transitions (open/close/cancel) with explicit rules in the service.
-- **Unique plate**: business rule in the service with its own exception, not in the repository.
+- PostgreSQL at runtime, H2 in tests: fast tests with no server; in exchange, the PostgreSQL driver only matters when the app starts.
+- DTOs as records: simple, immutable contracts; in exchange, more classes per domain.
+- Status enums: enforce transitions (open/close/cancel) with explicit rules in the service.
+- Unique plate: business rule in the service with its own exception, not in the repository.
 
 ## Known limitations and roadmap
 
@@ -109,6 +109,6 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira.
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira.
 
 **Author**: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)

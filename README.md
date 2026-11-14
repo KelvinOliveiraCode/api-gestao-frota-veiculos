@@ -6,7 +6,7 @@
 
 ## O que é
 
-API REST de **gestão de frota de veículos**: cadastro de veículos, manutenções (abrir, concluir, cancelar), lançamento de custos e relatório de custos consolidado por veículo — em **Java 21 + Spring Boot 3.3.5** com PostgreSQL.
+API REST de **gestão de frota de veículos**: cadastro de veículos, manutenções (abrir, concluir, cancelar), lançamento de custos e relatório de custos consolidado por veículo, em **Java 21 + Spring Boot 3.3.5** com PostgreSQL.
 
 ## Status
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 api-gestao-frota-veiculos/
 ├── pom.xml · BRIEF.md · LICENSE
 ├── src/main/java/com/kelvinoliveira/gestaofrota/
@@ -75,10 +75,10 @@ java -jar target/api-gestao-frota-veiculos-1.0.0.jar
 
 A API sobe na porta `8080`. Exemplos de endpoints:
 
-- `POST /veiculos` — cadastra veículo (placa duplicada → 409)
-- `POST /manutencoes` — abre manutenção
-- `PATCH /manutencoes/{id}/concluir` — conclui manutenção
-- `GET /relatorios/custos?veiculoId={id}` — relatório de custos por veículo
+- `POST /veiculos`, cadastra veículo (placa duplicada → 409)
+- `POST /manutencoes`, abre manutenção
+- `PATCH /manutencoes/{id}/concluir`, conclui manutenção
+- `GET /relatorios/custos?veiculoId={id}`, relatório de custos por veículo
 
 ## Testes e qualidade
 
@@ -91,10 +91,10 @@ mvn test
 
 ## Decisões técnicas e trade-offs
 
-- **PostgreSQL em runtime, H2 nos testes**: testes rápidos e sem servidor; em troca, o driver PostgreSQL só importa na hora de subir.
-- **DTOs como records**: contratos simples e imutáveis; em troca, mais classes por domínio.
-- **Enums de status**: validam transições (abrir/concluir/cancelar) com regras explícitas no service.
-- **Placa única**: regra de negócio no service com exceção própria, não no repositório.
+- PostgreSQL em runtime, H2 nos testes: testes rápidos e sem servidor; em troca, o driver PostgreSQL só importa na hora de subir.
+- DTOs como records: contratos simples e imutáveis; em troca, mais classes por domínio.
+- Enums de status: validam transições (abrir/concluir/cancelar) com regras explícitas no service.
+- Placa única: regra de negócio no service com exceção própria, não no repositório.
 
 ## Limitações conhecidas e roadmap
 
@@ -109,6 +109,6 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira.
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira.
 
 **Autor**: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
